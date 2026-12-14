@@ -25,11 +25,8 @@ function install_version() {
     chmod +x "$install_path/bin/bun"
 
     if semver_compare "0.4.0" "$version" || semver_equal "0.4.0" "$version"; then
-      {
-        echo "#!/usr/bin/env bash";
-        echo "bun x \$@"
-      } > "$install_path/bin/bunx"
-      chmod +x "$install_path/bin/bunx"
+      # Bun runs as `bun x` when invoked as bunx, as its own installer sets up
+      ln -sf bun "$install_path/bin/bunx"
     fi
 
     echo "Bun v$version is installed successfully!"
